@@ -64,7 +64,7 @@ The [official CICIDS2017 dataset page](https://www.unb.ca/cic/datasets/ids-2017.
 
 The project owner confirmed in this task that redistribution permission has been verified for the small dataset-derived fixtures included in the repository. The raw dataset is not included. No separate written permission record was present in the workspace.
 
-No project author/team attribution or project license was found. Neither was invented or added; both remain pending owner confirmation before public release.
+The project owner selected [nanda-0110](https://github.com/nanda-0110) as the author credit. No full name or team name was provided. No project license was found or invented; license selection remains pending before public release.
 
 ## Security and configuration checks
 
@@ -92,10 +92,10 @@ No project author/team attribution or project license was found. Neither was inv
 
 ## Remaining manual actions
 
-1. Add confirmed author/team attribution and choose a project license. Do not publish under an assumed license.
-2. Provide and verify the intended GitHub remote URL, add it as `origin`, and review the remote before any push.
+1. Choose and add a project license; do not publish under an assumed license.
+2. Provide the exact GitHub repository URL. The profile alone is not a remote, and the supplied text `Nandan tejh` is not a repository URL. The owner selected configuring `origin` and pushing `main` once the repository URL has been verified; neither has happened yet.
 3. Retain the dataset redistribution permission evidence and cite the official CICIDS2017 page and paper when publishing.
 4. If full training or EDA reproduction is required from a clean clone, arrange authorized access to the excluded raw dataset and add a dedicated locked notebook/training dependency manifest.
 5. Consider bundle code-splitting and production load/deployment testing; the frontend bundle warning and lack of production verification remain documented limitations.
 
-The repository is locally initialized, committed, and verified, but a GitHub remote, confirmed project license, and author attribution are still required. **No publication or push has occurred.**
+The repository is locally initialized, committed, and verified. Author credit is set to the supplied GitHub handle. A GitHub remote and project license remain pending. **No publication or push has occurred.**
