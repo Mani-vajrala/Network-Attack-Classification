@@ -223,7 +223,7 @@
     ],
     "limitations": "Search used a reproducible stratified subset; the selected parameters were subsequently refit on the complete training split."
   },
-  "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\tuning\\random_forest_tuned.joblib",
-  "cv_results_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\tuning\\random_forest_cv_results.csv",
+  "model_path": "artifacts/evaluation/tuning/random_forest_tuned.joblib",
+  "cv_results_path": "artifacts/evaluation/tuning/random_forest_cv_results.csv",
   "sklearn_version": "1.7.2"
 }

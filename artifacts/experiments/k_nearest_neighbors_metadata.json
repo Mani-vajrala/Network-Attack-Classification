@@ -403,7 +403,7 @@
     "prediction_time_s": 26.497801900000923
   },
   "error": null,
-  "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\k_nearest_neighbors.joblib",
+  "model_path": "artifacts/experiments/k_nearest_neighbors.joblib",
   "feature_count": 74,
   "class_names": [
     "BENIGN",

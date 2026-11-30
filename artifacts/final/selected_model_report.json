@@ -2,7 +2,7 @@
   "validation_comparison": [
     {
       "candidate": "Baseline Random Forest",
-      "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\random_forest.joblib",
+      "model_path": "artifacts/experiments/random_forest.joblib",
       "configuration": {
         "n_estimators": 60,
         "criterion": "gini",
@@ -667,7 +667,7 @@
     },
     {
       "candidate": "Tuned Random Forest",
-      "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\tuning\\random_forest_tuned.joblib",
+      "model_path": "artifacts/evaluation/tuning/random_forest_tuned.joblib",
       "configuration": {
         "n_estimators": 40,
         "min_samples_split": 20,
@@ -1332,7 +1332,7 @@
   ],
   "selected_candidate": "Tuned Random Forest",
   "selection_reason": "Selected the candidate with the highest validation macro F1; exact ties are broken by lower validation prediction time, then smaller source artifact.",
-  "final_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\final\\final_model.joblib",
+  "final_model_path": "artifacts/final/final_model.joblib",
   "test_evaluation": {
     "accuracy": 0.9647436829787516,
     "macro_precision": 0.6470744632254408,
@@ -2749,15 +2749,15 @@
       "predict_proba_supported": true
     },
     "preprocessing_artifacts": {
-      "preprocessor": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\dataset\\processed\\artifacts\\preprocessor.joblib",
-      "feature_metadata": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\dataset\\processed\\artifacts\\feature_metadata.json",
-      "label_encoder": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\dataset\\processed\\artifacts\\label_encoder.joblib",
+      "preprocessor": "dataset/processed/artifacts/preprocessor.joblib",
+      "feature_metadata": "dataset/processed/artifacts/feature_metadata.json",
+      "label_encoder": "dataset/processed/artifacts/label_encoder.joblib",
       "note": "Input split matrices are already transformed; no preprocessing is applied here."
     },
     "random_seed": 42,
     "selection_reason": "Selected the candidate with the highest validation macro F1; exact ties are broken by lower validation prediction time, then smaller source artifact.",
-    "source_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\tuning\\random_forest_tuned.joblib",
-    "final_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\final\\final_model.joblib"
+    "source_model_path": "artifacts/evaluation/tuning/random_forest_tuned.joblib",
+    "final_model_path": "artifacts/final/final_model.joblib"
   },
-  "validation_comparison_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\tuning\\validation_comparison.csv"
+  "validation_comparison_path": "artifacts/evaluation/tuning/validation_comparison.csv"
 }

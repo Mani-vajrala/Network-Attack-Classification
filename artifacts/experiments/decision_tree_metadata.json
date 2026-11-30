@@ -403,7 +403,7 @@
     "prediction_time_s": 0.1995982999978878
   },
   "error": null,
-  "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\decision_tree.joblib",
+  "model_path": "artifacts/experiments/decision_tree.joblib",
   "feature_count": 74,
   "class_names": [
     "BENIGN",

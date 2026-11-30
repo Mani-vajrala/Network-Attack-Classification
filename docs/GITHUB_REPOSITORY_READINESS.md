@@ -71,7 +71,7 @@ No project author/team attribution or project license was found. Neither was inv
 - Credential-like assignment scans returned no matches in the reviewed source, documentation, notebooks, and configuration templates.
 - The only active local `.env` contains frontend API URL and batch-size configuration; its values were not staged. Git tracks only `backend/.env.example` and `frontend/.env.example`, which contain non-secret application settings.
 - `.env`, `.env.*` (except `.env.example`), caches, build output, `node_modules`, raw data, processed Parquet matrices, and the nested duplicate are ignored.
-- Machine-specific absolute paths were removed from the documentation and saved notebook outputs reviewed for this audit.
+- Machine-specific absolute paths were removed from documentation and saved notebook outputs. Training/evaluation metadata JSON paths were also normalized to portable project-relative paths; the JSON records and metric values were preserved.
 - No raw data, `.env`, cache, build, or dependency paths appear in the committed file list. This is a repository snapshot scan, not a scan of prior Git history.
 
 ## Verification results

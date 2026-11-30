@@ -405,7 +405,7 @@
     "prediction_time_s": 0.32966680000026827
   },
   "error": null,
-  "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\support_vector_machine_linearsvc.joblib",
+  "model_path": "artifacts/experiments/support_vector_machine_linearsvc.joblib",
   "feature_count": 74,
   "class_names": [
     "BENIGN",

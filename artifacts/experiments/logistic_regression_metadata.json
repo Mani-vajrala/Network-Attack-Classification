@@ -402,7 +402,7 @@
     "prediction_time_s": 0.2901157000014791
   },
   "error": null,
-  "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\logistic_regression.joblib",
+  "model_path": "artifacts/experiments/logistic_regression.joblib",
   "feature_count": 74,
   "class_names": [
     "BENIGN",

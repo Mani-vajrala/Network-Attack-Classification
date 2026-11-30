@@ -406,7 +406,7 @@
     "prediction_time_s": 5.350619599998026
   },
   "error": null,
-  "model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\random_forest.joblib",
+  "model_path": "artifacts/experiments/random_forest.joblib",
   "feature_count": 74,
   "class_names": [
     "BENIGN",

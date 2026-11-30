@@ -1,5 +1,5 @@
 {
-  "raw_data_dir": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\dataset\\raw\\MachineLearningCVE",
+  "raw_data_dir": "dataset/raw/MachineLearningCVE",
   "dedup_stats": {
     "initial_rows": 2830743,
     "exact_duplicates_removed": 308381,

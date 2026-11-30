@@ -48,8 +48,8 @@
         "class_weight": "balanced",
         "random_state": 42
       },
-      "phase5_metadata_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\logistic_regression_metadata.json",
-      "phase5_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\logistic_regression.joblib",
+      "phase5_metadata_path": "artifacts/experiments/logistic_regression_metadata.json",
+      "phase5_model_path": "artifacts/experiments/logistic_regression.joblib",
       "error": null,
       "metrics": {
         "accuracy": 0.8303640138042285,
@@ -711,8 +711,8 @@
         "class_weight": "balanced",
         "random_state": 42
       },
-      "phase5_metadata_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\decision_tree_metadata.json",
-      "phase5_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\decision_tree.joblib",
+      "phase5_metadata_path": "artifacts/experiments/decision_tree_metadata.json",
+      "phase5_model_path": "artifacts/experiments/decision_tree.joblib",
       "error": null,
       "metrics": {
         "accuracy": 0.9540731729891972,
@@ -1377,8 +1377,8 @@
         "n_jobs": 2,
         "random_state": 42
       },
-      "phase5_metadata_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\random_forest_metadata.json",
-      "phase5_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\random_forest.joblib",
+      "phase5_metadata_path": "artifacts/experiments/random_forest_metadata.json",
+      "phase5_model_path": "artifacts/experiments/random_forest.joblib",
       "error": null,
       "metrics": {
         "accuracy": 0.9628555183858044,
@@ -2395,8 +2395,8 @@
         "n_jobs": 2,
         "sample_size": 20000
       },
-      "phase5_metadata_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\k_nearest_neighbors_metadata.json",
-      "phase5_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\k_nearest_neighbors.joblib",
+      "phase5_metadata_path": "artifacts/experiments/k_nearest_neighbors_metadata.json",
+      "phase5_model_path": "artifacts/experiments/k_nearest_neighbors.joblib",
       "error": null,
       "metrics": {
         "accuracy": 0.9935368707770829,
@@ -3060,8 +3060,8 @@
         "random_state": 42,
         "sample_size": 150000
       },
-      "phase5_metadata_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\support_vector_machine_linearsvc_metadata.json",
-      "phase5_model_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\experiments\\support_vector_machine_linearsvc.joblib",
+      "phase5_metadata_path": "artifacts/experiments/support_vector_machine_linearsvc_metadata.json",
+      "phase5_model_path": "artifacts/experiments/support_vector_machine_linearsvc.joblib",
       "error": null,
       "metrics": {
         "accuracy": 0.9787330256912031,
@@ -3713,13 +3713,13 @@
     }
   ],
   "charts": [
-    "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\model_comparison_macro_f1.png",
-    "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\model_comparison_accuracy.png",
-    "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\per_class_f1_comparison.png",
-    "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\random_forest_confusion_matrix.png",
-    "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\random_forest_normalized_confusion_matrix.png",
-    "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation\\random_forest_top_15_feature_importance.png"
+    "artifacts/evaluation/model_comparison_macro_f1.png",
+    "artifacts/evaluation/model_comparison_accuracy.png",
+    "artifacts/evaluation/per_class_f1_comparison.png",
+    "artifacts/evaluation/random_forest_confusion_matrix.png",
+    "artifacts/evaluation/random_forest_normalized_confusion_matrix.png",
+    "artifacts/evaluation/random_forest_top_15_feature_importance.png"
   ],
-  "evaluation_directory": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\artifacts\\evaluation",
-  "report_path": "C:\\Users\\nanda\\Desktop\\Network - Attack - Classification\\docs\\MODEL_EVALUATION_REPORT.md"
+  "evaluation_directory": "artifacts/evaluation",
+  "report_path": "docs/MODEL_EVALUATION_REPORT.md"
 }
