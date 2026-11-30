@@ -1,0 +1,52 @@
+# Python bytecode, environments, and test caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Jupyter transient files
+.ipynb_checkpoints/
+
+# Node, Vite, and generated frontend output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+dist/
+dist-ssr/
+
+# Local environment files; keep safe templates
+.env
+.env.*
+!.env.example
+
+# Temporary files and logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Large source data and generated matrices are kept locally, not in ordinary Git
+dataset/raw/
+dataset/processed/**/*.parquet
+dataset/processed/*.parquet
+
+# Redundant nested copy of this project found during repository inventory
+/dataset/Network - Attack - Classification/

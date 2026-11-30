@@ -1,0 +1,137 @@
+# Final Project Verification Report
+
+## Verdict
+
+**COMPLETE WITH LIMITATIONS**
+
+The backend, frontend, model integration, live single and batch predictions, validation behavior, and production build were exercised. The CSV export payload was inspected in-browser and its contents were correct; the integrated browser did not emit a downloadable-file event, so an OS-level saved-file check could not be completed.
+
+## Architecture
+
+- The React/TypeScript frontend communicates with the FastAPI backend at the configured API base URL.
+- FastAPI loads the final tuned Random Forest and saved preprocessing and label-encoding artifacts during application lifespan.
+- Requests contain 65 ordered raw features. The backend applies saved preprocessing once to produce 74 model features, predicts one of 15 classes, and returns class IDs and probabilities.
+- The final model and training artifacts were not modified during this audit.
+
+## Completed features checked
+
+- Health, metadata, single-prediction, and batch-prediction API endpoints.
+- Single-flow feature form, sample loading, batch CSV validation and prediction, result filtering/sorting, and CSV export generation.
+- Dashboard session counters, class distribution, recent activity, and analytics charts.
+- API Status display for backend connectivity, model, feature counts, supported classes, and probability support.
+
+## Backend verification
+
+| Check | Result |
+|---|---|
+| `python -m pytest tests -v` from `backend/` | **29 passed**, 0 failed, 0 skipped |
+| Test warning | One non-failing Starlette/httpx deprecation warning from the installed `TestClient` integration |
+| Live `GET /health` | **200**; status `ok`, model status `loaded`, model `Tuned Random Forest` |
+| Live `GET /api/v1/metadata` | **200**; 65 raw features, 74 transformed features, 15 classes, probabilities supported |
+| Live single prediction using the real sample fixture | **200**; `BENIGN`, class ID `0` |
+| Live batch prediction using `dataset/testing/ddos_batch_test.csv` | **200**; 100 predictions for 100 flows |
+| Missing/extra feature, invalid number, NaN, infinity, empty batch, incorrect structure | **422** each |
+| Oversized batch (257 flows) | **413** |
+| Probability integrity | Batch probabilities were finite and summed to 1 within `1e-8` |
+| Single/batch consistency | First two batch class predictions matched separate single predictions |
+| Model loading behavior | Automated lifespan test confirms the model bundle is loaded once per lifespan |
+| Backend unavailable behavior | Automated tests cover unavailable-model responses; frontend outage behavior was also simulated and recovered |
+
+Observed local request timings in this run were approximately **0.168 s** for one single prediction and **0.155 s** for a 100-flow batch. These are local development observations, not production performance benchmarks.
+
+## Frontend verification
+
+- `npm run build` from `frontend/`: **passed** TypeScript compilation and Vite production build.
+- `npm run lint` from `frontend/`: **passed** with no lint findings.
+- Build emitted a non-fatal bundle-size warning: the main minified JavaScript chunk is about 800 KB (about 237 KB gzip).
+- A real DDoS sample loaded all **65** numeric feature inputs, and the UI returned `DDoS` with class ID `2` and a model-provided probability.
+- Empty single-prediction submission displayed the required-feature validation message.
+- CSV validation displayed missing and unexpected columns for a malformed-header file, rejected a non-numeric value at CSV row 2, and rejected a header-only CSV with no data rows.
+- API Status showed the live health and metadata values above. Aborting API requests in the browser showed `Unavailable`/`Network Error`; removing the simulated outage restored `Connected`.
+- At a 390 px viewport, Dashboard and Analytics had no horizontal document overflow; charts and recent activity rendered.
+- Dashboard and Analytics counters reflected predictions actually submitted in this browser session. They are session-only predictions, not dataset-wide model metrics.
+
+## Integration results
+
+- The 100-row DDoS CSV completed with **100 results**. The result table displayed rows in original input order (1 through 100) by default; confidence sorting is now opt-in.
+- A reversed batch check from the preceding integration run preserved corresponding class/ID order. Strict serialized probability equality is not used: a probability differed by about `2e-17`, consistent with floating-point evaluation.
+- The `Download CSV` action generated an export payload with **69 columns**: the original 65 columns followed by `predicted_class`, `predicted_class_id`, `confidence`, and `model_name`.
+- The generated payload contained 100 data rows, retained all 65 raw input values in their original row order, and included predictions for every row.
+- The integrated browser did not expose a Playwright download event, even though the export Blob was generated by the UI. Therefore, the contents of the generated export were verified, but a file saved by the browser to disk was not independently inspected.
+
+## Issues corrected during the audit
+
+- Batch result tables previously sorted by confidence immediately, obscuring input row order. The default now preserves input order; confidence sorting remains available on demand.
+- The feature-grouping rule used an unanchored `ACK` match, which also matched the substring in `Packet`. TCP flag grouping now matches flag-specific names, keeping packet features in their appropriate groups.
+- Batch API responses are checked against the number of submitted rows, and an error after partial completion now states how many predictions were retained.
+- CSV export anchors are attached for activation and Blob URLs are revoked after a short delay rather than immediately.
+
+## Known limitations and remaining issues
+
+- Browser-level persistence of the downloaded CSV remains unverified because the integrated browser did not surface a download event. The actual generated Blob content was validated as described above.
+- The development build has a large-chunk warning. Code splitting or bundle optimization was not part of this verification task.
+- Local request timings are not a substitute for load, concurrency, or production deployment testing.
+- Analytics are session-scoped and show classes observed in submitted predictions; they are not historical or dataset-wide performance statistics.
+- No production hosting, authentication, adversarial testing, or sustained-load testing was performed.
+
+## Files changed in this audit
+
+- `frontend/src/pages/BatchPrediction.tsx`
+- `frontend/src/utils/features.ts`
+- `docs/FINAL_PROJECT_VERIFICATION_REPORT.md`
+
+## Final Documentation and GitHub Readiness
+
+**Review date:** 2026-11-30  
+**Readiness verdict:** **READY WITH LIMITATIONS**
+
+### Documentation delivered and checked
+
+- Added the root [README](../README.md) with the observed architecture, 65-to-74 feature contract, model metrics, setup, API, frontend pages, limitations, and attribution/license placeholders.
+- Updated [backend/README.md](../backend/README.md) and [frontend/README.md](../frontend/README.md) to align setup commands and API port 8001 with the frontend default.
+- Added the [five-minute demo guide](PROJECT_DEMO_GUIDE.md) and [30-question interview guide](PROJECT_INTERVIEW_QUESTIONS.md).
+- Confirmed these existing phase reports are present: Dataset, EDA, Preprocessing, Data Split, Model Training, Model Evaluation, Hyperparameter Tuning, Backend Verification, Final Model, and Final Project Verification.
+- Compared the headline Phase 5, tuning, and final test results against the saved reports/artifact metadata. The published figures remain distinct: baseline validation macro F1 `0.661108`; tuned validation macro F1 `0.670344`; final test accuracy `0.964744` and macro F1 `0.666618`. No experimental values were changed.
+- A local Markdown link check covered 16 Markdown files; all local file links resolved.
+
+### Git and distribution audit
+
+- `git status`, branch listing, and remote listing were attempted but failed because this workspace has no `.git` directory. Consequently, there is no verified branch/remote configuration, and Git-tracked, staged, or historical-secret status cannot be established. No repository was initialized; no commit or push was made.
+- Added a root `.gitignore` for Python caches/virtual environments, notebook checkpoints, Node dependencies/build output, local `.env` files, logs/temp files, raw data, processed Parquet matrices, and the redundant nested project copy.
+- Inventory found 8 raw CICIDS2017 CSVs totaling **843.66 MiB**, processed data totaling **284.70 MiB**, and a nested duplicate project copy totaling **1,371.04 MiB**. These paths are ignored but were not deleted or modified.
+- The final model is approximately **20.82 MiB**; the final estimator and required inference metadata/preprocessor/encoder are not excluded by `.gitignore`. The tuning estimator has the same size but is not byte-identical, so both files were retained.
+- Local environment files contain only the configured application variables by name; `.env` files are ignored. Because Git is not initialized, this is not a tracked-secret audit.
+
+### Files created and modified for this phase
+
+**Created**
+
+- `.gitignore`
+- `README.md`
+- `docs/PROJECT_DEMO_GUIDE.md`
+- `docs/PROJECT_INTERVIEW_QUESTIONS.md`
+
+**Modified**
+
+- `backend/README.md`
+- `frontend/README.md`
+- `docs/FINAL_PROJECT_VERIFICATION_REPORT.md`
+
+### Verification run for this documentation phase
+
+| Check | Result |
+|---|---|
+| `python -m pytest tests -v` from `backend/` | **29 passed, 0 failed, 0 skipped**; one non-failing Starlette/httpx deprecation warning |
+| `npm run build` from `frontend/` | **Passed**, including TypeScript checks and Vite production build |
+| `npm run lint` from `frontend/` | **Passed**; the configured runner is Oxlint, not ESLint |
+| Production bundle | Non-fatal warning: main minified chunk approximately **804.33 kB** (about **238.55 kB gzip**) |
+| Local documentation links | **Passed**; 16 Markdown files checked |
+
+### Remaining manual actions
+
+1. Initialize Git in the intended publication root, inspect the resulting status and ignored files, configure the correct remote, and obtain approval before committing or pushing.
+2. Confirm dataset attribution, redistribution rights, author/team attribution, and an appropriate code/data license before public release.
+3. Keep raw CICIDS2017 CSVs and processed Parquet matrices in a separately authorized distribution or reproduce them locally; do not force them into ordinary Git.
+4. Add a dedicated locked dependency file for notebook/training workflows if those environments must be reproducible from a clean clone. The checked-in `backend/requirements.txt` currently covers the backend/test environment, not all notebook tooling.
+
+The project is documentation-complete for review, but GitHub publication still requires these manual ownership and repository-setup decisions. No claim of production readiness is made.

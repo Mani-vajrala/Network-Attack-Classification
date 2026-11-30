@@ -1,0 +1,16 @@
+feature,importance
+continuous__Bwd Packets/s,0.03602001816968114
+continuous__Avg Bwd Segment Size,0.035472095951813616
+continuous__Packet Length Mean,0.033306272166252336
+continuous__Fwd Packet Length Max,0.03310591538592046
+continuous__Flow Duration,0.029643907221554147
+continuous__Total Length of Bwd Packets,0.029221714633938474
+continuous__Flow IAT Std,0.02821754372273051
+continuous__Flow IAT Mean,0.027727480395931623
+continuous__Flow Packets/s,0.02739219903322365
+continuous__Subflow Bwd Bytes,0.027324380353990083
+continuous__Bwd Header Length,0.02731802368440277
+continuous__Subflow Fwd Bytes,0.02670845639273421
+continuous__Max Packet Length,0.02591793133445032
+continuous__Bwd Packet Length Mean,0.025303700603373835
+continuous__Subflow Bwd Packets,0.025234325336912

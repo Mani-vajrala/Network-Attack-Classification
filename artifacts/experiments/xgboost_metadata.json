@@ -1,0 +1,40 @@
+{
+  "name": "XGBoost",
+  "status": "skipped",
+  "configuration": {
+    "objective": "multi:softprob",
+    "num_class": 15,
+    "tree_method": "hist",
+    "n_estimators": 150,
+    "max_depth": 8,
+    "learning_rate": 0.1,
+    "n_jobs": 2
+  },
+  "notes": "Not trained because the optional xgboost package is unavailable.",
+  "training_rows": null,
+  "training_time_s": null,
+  "prediction_time_s": null,
+  "validation_metrics": null,
+  "error": "xgboost is not installed (No module named 'xgboost'). Install with: pip install xgboost",
+  "model_path": null,
+  "feature_count": 74,
+  "class_names": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - Sql Injection",
+    "Web Attack - XSS"
+  ],
+  "random_state": 42,
+  "sklearn_version": "1.7.2"
+}

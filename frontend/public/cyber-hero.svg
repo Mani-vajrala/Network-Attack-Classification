@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" fill="none">
+  <defs>
+    <linearGradient id="hood" x1="483" y1="31" x2="620" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#13231F"/>
+      <stop offset=".55" stop-color="#07111A"/>
+      <stop offset="1" stop-color="#030810"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="468" y1="129" x2="650" y2="237" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#162A20"/>
+      <stop offset=".65" stop-color="#0B1720"/>
+      <stop offset="1" stop-color="#050B14"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="499" y1="130" x2="635" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122A24"/>
+      <stop offset="1" stop-color="#08131D"/>
+    </linearGradient>
+    <filter id="glow" x="170" y="-35" width="620" height="320" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <linearGradient id="fade" x1="192" y1="165" x2="702" y2="165" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A3F12A" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#A3F12A" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#A3F12A" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="#A3F12A" font-family="monospace" font-size="9" opacity=".22">
+    <text x="298" y="46">0101 1001 0110 1100</text>
+    <text x="330" y="62">1010 0011 0101 1001</text>
+    <text x="369" y="80">0010 1110 0101 0110</text>
+    <text x="410" y="39">1100 0101 1010 0011</text>
+    <text x="453" y="61">0101 1001 0010 1100</text>
+    <text x="513" y="37">1001 0110 1100 0101</text>
+    <text x="579" y="72">0110 1010 0011 1001</text>
+    <text x="650" y="51">1010 0110 0101</text>
+    <text x="277" y="104">1101 0010 0110</text>
+    <text x="625" y="108">0011 1010 1001</text>
+  </g>
+
+  <g stroke="url(#fade)" stroke-width="1">
+    <path d="M193 190C285 165 335 125 410 136s94 54 159 32 81-53 133-40"/>
+    <path d="M192 202c96-23 149-63 220-53s95 53 157 33 82-52 132-39"/>
+    <path d="M190 215c102-21 155-62 226-51s94 51 155 32 83-50 132-37"/>
+    <path d="M202 228c100-19 151-58 219-48s95 49 154 30 81-47 128-34"/>
+    <path d="M228 239c89-16 139-53 204-44s94 45 150 27 79-43 121-31"/>
+    <path d="M250 145c15 25 19 52 14 95M291 133c14 30 16 66 8 103M334 122c13 36 13 77 5 118M377 122c9 37 8 80 1 119M420 134c4 32 4 69 1 104M464 147c0 25 2 58 7 87M509 161c-1 19 2 44 8 65M554 166c0 17 4 37 10 54"/>
+  </g>
+  <path d="M204 188c114-35 161-68 228-60 61 7 89 58 151 43 51-12 75-53 144-42" stroke="#A3F12A" stroke-opacity=".62" stroke-width="1.5" filter="url(#glow)"/>
+
+  <g opacity=".66" fill="#A3F12A">
+    <rect x="474" y="11" width="2" height="68" rx="1"/>
+    <rect x="499" y="0" width="2" height="58" rx="1"/>
+    <rect x="528" y="21" width="2" height="62" rx="1"/>
+    <rect x="557" y="8" width="2" height="53" rx="1"/>
+    <rect x="594" y="0" width="2" height="74" rx="1"/>
+    <rect x="626" y="17" width="2" height="51" rx="1"/>
+    <rect x="660" y="4" width="2" height="68" rx="1"/>
+    <rect x="694" y="21" width="2" height="47" rx="1"/>
+  </g>
+
+  <path d="M455 239c-3-24 0-51 9-72 8-20 21-33 38-42 1-28 17-57 43-73 23-15 52-18 77-6 28 13 43 39 42 69 18 10 31 25 39 44 8 20 10 49 7 80H455Z" fill="url(#jacket)" stroke="#A3F12A" stroke-opacity=".48" stroke-width="1.4"/>
+  <path d="M501 126c-16-18-21-46-13-68 10-28 34-48 62-53 31-6 63 8 78 35 12 22 12 51 0 74l-18 22-95 5-14-15Z" fill="url(#hood)" stroke="#A3F12A" stroke-opacity=".85" stroke-width="2"/>
+  <path d="M518 99c-3-22 4-42 20-54 15-12 36-16 54-8 17 8 27 23 29 42 2 19-4 36-18 49l-57 2c-14-7-24-18-28-31Z" fill="#050B13"/>
+  <path d="M523 89c13-17 31-25 51-24 16 1 29 8 39 19" stroke="#A3F12A" stroke-opacity=".45" stroke-width="1.4"/>
+  <path d="M542 100c7-5 15-7 24-5M585 95c7-2 14 0 20 4" stroke="#C9FF78" stroke-width="2" stroke-linecap="round"/>
+  <path d="M565 105c-2 10 0 20 5 29" stroke="#A3F12A" stroke-opacity=".32" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M485 158c24-13 51-19 79-17 34 3 62 17 86 43l-18 55H463l22-81Z" fill="url(#jacket)"/>
+  <path d="M496 124c18 15 38 22 61 21 24-1 44-10 61-28" stroke="#A3F12A" stroke-opacity=".45" stroke-width="1.4"/>
+
+  <path d="m500 130 153 15 18 73-174-12 3-76Z" fill="#060D16" stroke="#A3F12A" stroke-opacity=".74" stroke-width="1.6"/>
+  <path d="m511 139 133 13 12 53-151-10 6-56Z" fill="url(#screen)"/>
+  <g stroke="#A3F12A" stroke-linecap="round" opacity=".52">
+    <path d="m525 153 35 3M525 161l54 5M525 169l29 3M582 158l42 4M584 168l25 3"/>
+  </g>
+  <path d="m479 207 195 12 27 11H458l21-23Z" fill="#111D27" stroke="#A3F12A" stroke-opacity=".58" stroke-width="1.4"/>
+  <path d="M532 217h78" stroke="#A3F12A" stroke-opacity=".36" stroke-width="1"/>
+</svg>
