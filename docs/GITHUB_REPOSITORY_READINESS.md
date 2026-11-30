@@ -9,7 +9,8 @@
 - Current branch: `main`.
 - Required initial commit: `bcf3487e50139d3a34ef01387e23f3d3b0fe3da9` (`Initial commit: Network Intrusion Detection and Attack Classification`).
 - Initial commit: **158 files**. This report is a follow-up documentation commit; the resulting repository contains **159 tracked files**.
-- No remote is configured, and no push was attempted.
+- Verified remote: [nanda-0110/Network---Attack---Classification](https://github.com/nanda-0110/Network---Attack---Classification), public, default branch `main`.
+- Configured `origin` and pushed local `main`; the remote branch was verified after the push.
 - `.gitignore` and `.gitattributes` are present. Git LFS is not required for the selected files.
 - This report supersedes the earlier repository-status note in `docs/FINAL_PROJECT_VERIFICATION_REPORT.md`, which recorded the workspace state before Git initialization.
 
@@ -87,15 +88,14 @@ The project owner selected [nanda-0110](https://github.com/nanda-0110) as the au
 | Required inference assets | All five model/preprocessing files tracked and exercised by backend tests |
 | Raw data and processed matrices | Not tracked |
 | Secret/configuration scan | No credential-like values found; real local `.env` not tracked |
-| Branch and status | `main`; clean after commits |
-| Remote and push | No remote configured; no push attempted |
+| Branch and status | `main` tracking `origin/main`; clean after push |
+| Remote and push | Existing public repository verified; `main` pushed successfully |
 
 ## Remaining manual actions
 
 1. Choose and add a project license; do not publish under an assumed license.
-2. Provide the exact GitHub repository URL. The profile alone is not a remote, and the supplied text `Nandan tejh` is not a repository URL. The owner selected configuring `origin` and pushing `main` once the repository URL has been verified; neither has happened yet.
-3. Retain the dataset redistribution permission evidence and cite the official CICIDS2017 page and paper when publishing.
-4. If full training or EDA reproduction is required from a clean clone, arrange authorized access to the excluded raw dataset and add a dedicated locked notebook/training dependency manifest.
-5. Consider bundle code-splitting and production load/deployment testing; the frontend bundle warning and lack of production verification remain documented limitations.
+2. Retain the dataset redistribution permission evidence and cite the official CICIDS2017 page and paper.
+3. If full training or EDA reproduction is required from a clean clone, arrange authorized access to the excluded raw dataset and add a dedicated locked notebook/training dependency manifest.
+4. Consider bundle code-splitting and production load/deployment testing; the frontend bundle warning and lack of production verification remain documented limitations.
 
-The repository is locally initialized, committed, and verified. Author credit is set to the supplied GitHub handle. A GitHub remote and project license remain pending. **No publication or push has occurred.**
+The repository is initialized, committed, and published to the verified GitHub remote. Author credit is set to the supplied GitHub handle. The project license remains pending, so the readiness verdict remains **READY WITH LIMITATIONS**.
