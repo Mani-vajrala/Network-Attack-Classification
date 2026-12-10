@@ -265,7 +265,7 @@ The latest recorded backend suite result is **29 passed, 0 failed, 0 skipped**. 
 
 ## Author and License
 
-- **Author:** [nanda-0110](https://github.com/nanda-0110) (GitHub profile).
+- **Author:** [Mani-vajrala](https://github.com/Mani-vajrala) (GitHub profile).
 - **License:** Not declared. Choose and add a license only after confirming the dataset, code, and artifact distribution terms.
 
 ## GitHub and Large Files
